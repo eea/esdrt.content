@@ -2,6 +2,7 @@
     xmlns="http://namespaces.zope.org/zope"
     xmlns:browser="http://namespaces.zope.org/browser"
     xmlns:i18n="http://namespaces.zope.org/i18n"
+    xmlns:cache="http://namespaces.zope.org/cache"
     i18n_domain="esdrt.content">
 
   <!-- -*- extra stuff goes here -*- -->
@@ -185,6 +186,14 @@
         permission="zope2.View"
         />
 
+    <!-- Attachments may be protected: never cache them (Varnish caches
+         images without Cache-Control). -->
+    <include package="z3c.caching" file="meta.zcml" />
+    <cache:ruleset
+        for=".attachmentdownload.Download"
+        ruleset="plone.content.file"
+        />
+
     <browser:page
         name="manage_forcing_workflow_state"
         for="*"
@@ -235,6 +244,34 @@
       class=".carryover.CarryOverView"
       permission="cmf.ManagePortal"
       attribute="start"
+      />
+
+  <!-- Core pages not used by this portal: 404 (see disabled.py). -->
+  <browser:pages
+      for="plone.base.interfaces.INavigationRoot"
+      class=".disabled.DisabledView"
+      permission="zope.Public"
+      layer="esdrt.content.interfaces.IEsdrtContentLayer"
+      >
+    <browser:page name="search" />
+    <browser:page name="ajax-search" />
+  </browser:pages>
+  <browser:pages
+      for="*"
+      class=".disabled.DisabledView"
+      permission="zope.Public"
+      layer="esdrt.content.interfaces.IEsdrtContentLayer"
+      >
+    <browser:page name="search_rss" />
+    <browser:page name="contact-info" />
+    <browser:page name="contact-info-email" />
+  </browser:pages>
+  <browser:viewlet
+      name="plone.links.search"
+      manager="plone.app.layout.viewlets.interfaces.IHtmlHeadLinks"
+      class=".disabled.EmptyViewlet"
+      permission="zope2.View"
+      layer="esdrt.content.interfaces.IEsdrtContentLayer"
       />
 
 </configure>

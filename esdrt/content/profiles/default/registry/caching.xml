@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  HTTP caching (plone.app.caching). Nearly everything is behind a login, so
+  content is never cached (Cache-Control: max-age=0, must-revalidate,
+  private). Static resources are public; their max-age is also how long
+  Varnish keeps them.
+-->
+<registry>
+
+  <record name="plone.caching.interfaces.ICacheSettings.enabled">
+    <value>True</value>
+  </record>
+
+  <record name="plone.caching.interfaces.ICacheSettings.operationMapping">
+    <value>
+      <element key="plone.resource">plone.app.caching.strongCaching</element>
+      <element key="plone.stableResource">plone.app.caching.strongCaching</element>
+      <element key="plone.content.itemView">plone.app.caching.noCaching</element>
+      <element key="plone.content.folderView">plone.app.caching.noCaching</element>
+      <element key="plone.content.feed">plone.app.caching.noCaching</element>
+      <element key="plone.content.file">plone.app.caching.noCaching</element>
+      <element key="plone.content.dynamic">plone.app.caching.noCaching</element>
+    </value>
+  </record>
+
+  <record name="plone.app.caching.strongCaching.plone.resource.maxage">
+    <field ref="plone.app.caching.strongCaching.maxage" />
+    <value>86400</value>
+  </record>
+  <record name="plone.app.caching.strongCaching.plone.resource.lastModified">
+    <field ref="plone.app.caching.strongCaching.lastModified" />
+    <value>True</value>
+  </record>
+
+  <record name="plone.app.caching.strongCaching.plone.stableResource.maxage">
+    <field ref="plone.app.caching.strongCaching.maxage" />
+    <value>31536000</value>
+  </record>
+  <record name="plone.app.caching.strongCaching.plone.stableResource.lastModified">
+    <field ref="plone.app.caching.strongCaching.lastModified" />
+    <value>True</value>
+  </record>
+
+</registry>

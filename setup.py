@@ -3,7 +3,7 @@ import os
 from setuptools import find_packages
 from setuptools import setup
 
-version = "2.0.7"
+version = "2.0.8"
 
 setup(
     name="esdrt.content",
@@ -12,6 +12,7 @@ setup(
     long_description=open("README.txt").read()
     + "\n"
     + open(os.path.join("docs", "HISTORY.txt")).read(),
+    long_description_content_type="text/x-rst",
     # Get more strings from
     # http://pypi.python.org/pypi?%3Aaction=list_classifiers
     classifiers=[
@@ -31,6 +32,7 @@ setup(
     install_requires=[
         "setuptools",
         "plone.app.dexterity",
+        "plone.app.caching",
         "collective.z3cform.datagridfield",
         "plone.api",
         "cs.htmlmailer",
@@ -40,14 +42,6 @@ setup(
         "collective.monkeypatcher",
         "pas.plugins.ldap",
         "openpyxl",
-        "collective.exportimport",
-        # pins to avoid https://github.com/conestack/yafowil/issues/49
-        "yafowil==3.1.1",
-        "yafowil.bootstrap==2.0.0a2",
-        "yafowil.plone==5.0.0a2",
-        "yafowil.widget.array==1.7",
-        "yafowil.widget.dict==1.8",
-        "yafowil.yaml==2.0",
     ],
     entry_points="""
       # -*- Entry points: -*-

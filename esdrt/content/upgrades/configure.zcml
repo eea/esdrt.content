@@ -87,4 +87,26 @@
 
     </genericsetup:upgradeSteps>
 
+    <genericsetup:upgradeSteps
+      source="2005"
+      destination="2006"
+      profile="esdrt.content:default">
+
+      <genericsetup:upgradeStep
+        title="Remove global moment.js bundle"
+        handler=".evolve_2006.remove_moment_bundle"
+      />
+
+      <genericsetup:upgradeDepends
+        title="Install plone.app.caching"
+        import_profile="plone.app.caching:default"
+      />
+
+      <genericsetup:upgradeStep
+        title="Apply caching settings (Cache-Control headers)"
+        handler=".evolve_2006.apply_caching_settings"
+      />
+
+    </genericsetup:upgradeSteps>
+
 </configure>

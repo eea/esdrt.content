@@ -1,6 +1,25 @@
 Changelog
 =========
 
+2.0.8 (2026-12-18)
+-------------------
+- Security: remove the unused moment.js 2.7.0 (CVE-2022-24785,
+  CVE-2022-31129), which was loaded on every page; the theme bundles its own
+  moment.js.
+- Security: send ``Cache-Control`` from Plone. Install ``plone.app.caching``
+  (content and comment attachments: no caching, resources: browser caching).
+- Security: disable the site search (``@@search``, ``@@ajax-search``,
+  ``search_rss``) and the contact form (``contact-info``,
+  ``contact-info-email``), which this portal does not use; they now return 404.
+- Upgrade step 2006 removes the ``esdrt-content-moment`` bundle and installs
+  ``plone.app.caching``.
+- Add a plone.app.testing test layer and tests; remove the Plone 4 ``tests.py``.
+- Drop the yafowil pins (yafowil issue 49 is fixed; the LDAP settings forms
+  work with yafowil 4) and the unused ``collective.exportimport`` dependency.
+  The installed dependencies no longer need ``pkg_resources``, so
+  setuptools 81+ can be used.
+  [batradav]
+
 2.0.7 (2026-11-02)
 -------------------
 - Bug: Fix LDAP paged query failing on the second page.
